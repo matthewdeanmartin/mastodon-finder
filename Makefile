@@ -106,9 +106,6 @@ pylint: isort black
 
 check: mypy test pylint bandit update_dev_status dog_food
 
-#.PHONY: publish_test
-#publish_test:
-#   rm -rf dist && poetry version minor && poetry build && twine upload -r testpypi dist/*
 
 .PHONY: publish
 publish: test

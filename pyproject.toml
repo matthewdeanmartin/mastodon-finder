@@ -44,6 +44,12 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+    # Called by make targets and scripts; CI used to install these with pipx.
+    "isort",
+    "black",
+    "hatch",
+    "coderoller",
+
     "jiggle-version>=2.1.0",
     "dont-be-lazy>=0.1.2",
     "pydoc-fork>=3.0.0",
