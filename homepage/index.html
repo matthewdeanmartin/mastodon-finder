@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mastodon Finder | Discover accounts to follow by topic</title>
+    <meta
+      name="description"
+      content="Discover Mastodon profiles from hashtags, filter recent activity and language, then review a shortlist in the terminal, CSV or Markdown."
+    />
+    <link rel="canonical" href="https://matthewdeanmartin.github.io/mastodon-finder/" />
+    <link rel="icon" href="mark.svg" />
+    <link rel="sitemap" type="application/xml" href="sitemap.xml" />
+    <meta property="og:title" content="Mastodon Finder | Discover accounts to follow by topic" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://matthewdeanmartin.github.io/mastodon-finder/" />
+    <meta
+      property="og:description"
+      content="Discover Mastodon profiles from hashtags, filter recent activity and language, then review a shortlist in the terminal, CSV or Markdown."
+    />
+    <meta
+      property="og:image"
+      content="https://matthewdeanmartin.github.io/mastodon-finder/preview.png"
+    />
+    <meta property="og:image:alt" content="Mastodon Finder | Discover accounts to follow by topic" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareSourceCode",
+        "name": "mastodon-finder",
+        "url": "https://matthewdeanmartin.github.io/mastodon-finder/",
+        "description": "Discover Mastodon profiles from hashtags, filter recent activity and language, then review a shortlist in the terminal, CSV or Markdown.",
+        "programmingLanguage": "Python",
+        "codeRepository": "https://github.com/matthewdeanmartin/mastodon-finder",
+        "sameAs": "https://pypi.org/project/mastodon-finder/",
+        "author": { "@type": "Person", "name": "Matthew Dean Martin" }
+      }
+    </script>
+    <link rel="stylesheet" href="homepage.css" />
+    <script>
+      const root = document.documentElement;
+      try {
+        for (const key of ["theme", "mode"])
+          root.dataset[key] = localStorage.getItem("mastodon-finder:" + key) || "";
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <strong
+        ><svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 40 40"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M5 34l4-8A15 14 0 1 1 16 31z M16 13l-2 10m10-10-2 10m-10-7h15m-16 5h15" /></svg
+        >mastodon-finder</strong
+      >
+      <nav aria-label="Project">
+        <a href="https://mastodon-finder.readthedocs.io/en/latest/">Read the Docs</a
+        ><a href="https://github.com/matthewdeanmartin/mastodon-finder">GitHub</a>
+      </nav>
+      <div hidden id="display">
+        <label
+          >Theme
+          <select id="theme">
+            <option value="default">Periwinkle</option>
+            <option value="alt">Coral</option>
+          </select></label
+        >
+        <div role="radiogroup" aria-label="Color mode" class="modes">
+          <label title="Follow browser preference"
+            ><input type="radio" name="mode" value="auto" aria-label="Browser preference" /><span
+              ><svg
+                aria-hidden="true"
+                width="21"
+                height="21"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.8"
+              >
+                <path d="M3 4h18v13H3zM12 17v4m-5 0h10" /></svg
+              >Browser</span
+            ></label
+          ><label title="Use light colors"
+            ><input type="radio" name="mode" value="light" aria-label="Light" /><span
+              ><svg
+                aria-hidden="true"
+                width="21"
+                height="21"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.8"
+              >
+                <path
+                  d="M12 7a5 5 0 1 0 .01 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"
+                /></svg
+              >Light</span
+            ></label
+          ><label title="Use dark colors"
+            ><input type="radio" name="mode" value="dark" aria-label="Dark" /><span
+              ><svg
+                aria-hidden="true"
+                width="21"
+                height="21"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.8"
+              >
+                <path d="M21 14A9 9 0 0 1 10 3a9.3 9.3 0 1 0 11 11Z" /></svg
+              >Dark</span
+            ></label
+          >
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <section>
+        <small>Mastodon Finder · Python 3.11+</small>
+        <h1>From a busy hashtag<br />to <em>people to follow.</em></h1>
+        <p>
+          Turn public posts into a reading list. Review recent posts, profile details and the reason each
+          account surfaced before deciding whom to follow.
+        </p>
+        <div class="flow"><b>#photography</b><b>Filter by activity</b><b>Read the shortlist</b></div>
+      </section>
+      <section class="split">
+        <div>
+          <h2>Start with simple filters</h2>
+          <p>
+            Initialize <code>finder.toml</code>, choose your topics and authorize your instance. Try a
+            first pass with language, bot and activity filters. The final command skips model evaluation.
+          </p>
+        </div>
+        <pre><code>pipx install mastodon-finder
+mastodon-finder init
+mastodon-finder auth
+mastodon-finder run --no-llm --yes</code></pre>
+      </section>
+      <details>
+        <summary>What if I want a second opinion?</summary>
+        <p>
+          Configure an optional model to assess profiles against a rubric. Review its follow, maybe and
+          skip recommendations alongside the source posts. Keep the report in your terminal or export CSV
+          or Markdown.
+        </p>
+      </details>
+    </main>
+    <footer>
+      <a href="https://pypi.org/project/mastodon-finder/">PyPI</a
+      ><a href="https://github.com/matthewdeanmartin/mastodon-finder/tree/main/docs">Project notes</a
+      ><a href="https://github.com/matthewdeanmartin/mastodon-finder">GitHub</a
+      ><a href="sitemap.xml">Sitemap</a>
+    </footer>
+    <script>
+      for (const input of document.querySelectorAll("#display select, #display input")) {
+        const key = input.name || input.id;
+        if (key === "mode") input.checked = input.value === (root.dataset.mode || "auto");
+        else if (root.dataset[key]) input.value = root.dataset[key];
+        input.onchange = () => {
+          root.dataset[key] = input.value;
+          try {
+            localStorage.setItem("mastodon-finder:" + key, input.value);
+          } catch {}
+        };
+      }
+      document.getElementById("display").hidden = false;
+    </script>
+  </body>
+</html>
