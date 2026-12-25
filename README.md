@@ -1,5 +1,7 @@
 # mastodon_finder
 
+[Product page](https://matthewdeanmartin.github.io/mastodon-finder/)
+
 Mastodon account discovery, enrichment, and LLM-based scoring tool.
 
 This project automates the workflow:

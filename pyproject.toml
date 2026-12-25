@@ -128,7 +128,7 @@ Repository = "https://github.com/matthewdeanmartin/mastodon-finder"
 Documentation = "https://mastodon-finder.readthedocs.io/en/latest/"
 Changelog = "https://github.com/matthewdeanmartin/mastodon-finder/blob/main/CHANGELOG.md"
 
-homepage = "https://github.com/matthewdeanmartin/mastodon-finder"
+homepage = "https://matthewdeanmartin.github.io/mastodon-finder/"
 issues = "https://github.com/matthewdeanmartin/mastodon-finder/issues/"
 
 
