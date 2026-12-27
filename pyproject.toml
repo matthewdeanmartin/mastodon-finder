@@ -1,7 +1,7 @@
 [project]
 name = "mastodon-finder"
 version = "0.2.0"
-keywords = ["mastodon"]
+keywords = ["mastodon", "mastodon-api", "fediverse", "account-discovery", "social-graph"]
 description = "Search for mastodon profiles, use mechanical and LLM filtering."
 readme = "README.md"
 authors = [
@@ -17,16 +17,12 @@ classifiers = [
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.14",
     # "Programming Language :: Python :: 3.15",
-    "Topic :: Utilities",
     "Environment :: Console",
-    "Topic :: Internet",
-    "Topic :: Internet :: WWW/HTTP",
-    "Topic :: Communications :: Chat",
-    "Topic :: Utilities",
     "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
     "Typing :: Typed",
-    "License :: OSI Approved :: MIT License"
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Internet :: WWW/HTTP :: Indexing/Search",
 ]
 
 
